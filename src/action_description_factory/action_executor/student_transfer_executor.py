@@ -32,5 +32,6 @@ def execute(data_source: pathlib.Path | None, page: Page):
             to_studying_form=s.to_studying_form,
             to_class_year=s.to_class_year,
             to_class_name=s.to_class_name,
+            pedagogical_support_reason=s.pedagogical_support_reason,
             page=page,
         )

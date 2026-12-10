@@ -7,6 +7,7 @@ from playwright.sync_api import Locator, Page
 
 from src.actions.shared import shared_actions
 from src.constants import DATE_FORMAT
+from src.domain.aikom_enums import PedagogicalSupportReason
 
 logger = logging.getLogger(__name__)
 
@@ -75,5 +76,15 @@ def fill_order_number(order_number: str, page: Page):
 
 def fill_enrolment_date(enrolment_date: datetime.date, page: Page):
     page.get_by_role("textbox", name="Дата зарахування *").fill(enrolment_date.strftime(DATE_FORMAT))
+    shared_actions.click_on_html_body(page)
+    shared_actions.wait(page, 250)
+    
+    
+def fill_patronage_reason(patronage_reason: PedagogicalSupportReason, page: Page):
+    page.get_by_role("textbox", name="Педагогічний патронаж, причина").click()
+    shared_actions.wait(page, 250)
+    
+    page.get_by_role("option", name=patronage_reason.value).click()
+    
     shared_actions.click_on_html_body(page)
     shared_actions.wait(page, 250)

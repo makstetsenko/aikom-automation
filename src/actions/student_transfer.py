@@ -6,7 +6,7 @@ from playwright.sync_api import Page
 from src.actions.shared import shared_actions
 from src.actions.shared.menu import main_menu, student_menu
 from src.actions.shared.students import transfer_between_classes
-from src.domain.aikom_enums import StudentTransferOrderType, StudyingForm
+from src.domain.aikom_enums import PedagogicalSupportReason, StudentTransferOrderType, StudyingForm
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +25,7 @@ def transfer_student(
     to_studying_form: StudyingForm,
     to_class_year: int,
     to_class_name: str | None,
+    pedagogical_support_reason: PedagogicalSupportReason | None,
     page: Page,
 ):
 
@@ -58,6 +59,11 @@ def transfer_student(
     transfer_between_classes.students_selection_page.fill_order_number(order_number, page)
     transfer_between_classes.students_selection_page.fill_order_date(order_date, page)
     transfer_between_classes.students_selection_page.fill_enrolment_date(order_date, page)
+    
+    if to_studying_form == StudyingForm.PEDAGOGICAL_SUPPORT and pedagogical_support_reason is not None:
+        transfer_between_classes.students_selection_page.fill_patronage_reason(
+            pedagogical_support_reason, page
+        )
 
     shared_actions.click_next_button_on_page(page)
 

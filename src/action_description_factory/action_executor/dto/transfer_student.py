@@ -4,7 +4,7 @@ import pathlib
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from src.domain.aikom_enums import StudentTransferOrderType, StudyingForm
+from src.domain.aikom_enums import PedagogicalSupportReason, StudentTransferOrderType, StudyingForm
 
 
 class TransferStudent(BaseModel):
@@ -28,6 +28,8 @@ class TransferStudent(BaseModel):
     to_studying_form: StudyingForm = Field(alias="Перевести на форму навчання")
     to_class_year: int = Field(alias="Перевести в паралель")
     to_class_name: str | None = Field(alias="Перевести в клас")
+    
+    pedagogical_support_reason: PedagogicalSupportReason | None = Field(alias="Причина педагогічного патронажу")
 
     was_done: bool = Field(alias="Виконано?")
 
@@ -49,6 +51,18 @@ class TransferStudent(BaseModel):
             return False
 
         return str(value).lower() == "так"
+    
+    
+    @field_validator("pedagogical_support_reason", mode="before")
+    @classmethod
+    def parse_pedagogical_support_reason(cls, value):
+        if isinstance(value, PedagogicalSupportReason):
+            return value
+
+        if value is None or str(value) == "":
+            return None
+
+        return PedagogicalSupportReason(value)
 
 
 def read_students_from_csv(path: pathlib.Path) -> list[TransferStudent]:

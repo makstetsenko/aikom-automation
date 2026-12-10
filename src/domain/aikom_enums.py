@@ -29,3 +29,12 @@ class ClassType(StrEnum):
     ON_CAMPUS = "Загального типу денний очний"
     SPECIALIZED = "Спеціальний"
     BLENDED = "Загального типу денний змішаний"
+
+
+class PedagogicalSupportReason(StrEnum):
+    REFUGEE = "діти-біженці"
+    CRIMINAL_CONVICTION = "засуджений/а"
+    INSUFFICIENT_CLASS_SIZE = "несформованість класу (до 5 учнів)"
+    TEMPORARILY_OCCUPIED_TERRITORY = "перебування на ТОТ"
+    HEALTH_CONDITION = "стан здоров'я"
+    INPATIENT_TREATMENT = "стаціонарне лікування"
